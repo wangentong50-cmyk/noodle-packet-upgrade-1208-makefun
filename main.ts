@@ -18,6 +18,12 @@ if (LINE.includes("\n") || LINE.trim() !== LINE) {
 const wordCount = LINE.split(/\s+/).length;
 console.log(`Gate check passed: ${LINE.length} chars, ${wordCount} words.`);
 
+// The upgrade is one technique: bloom, then emulsify off the heat.
+for (const step of ["chili crisp", "off-heat", "egg yolk", "starchy broth"]) {
+  if (!LINE.includes(step)) throw new Error(`upgrade is missing ${step}`);
+}
+console.log("Technique check passed: bloom, emulsify, coat.");
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
